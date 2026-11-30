@@ -160,6 +160,45 @@ summary:focus-visible {
   text-underline-offset: 4px;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+
+.lang-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1331,28 +1370,43 @@ fieldset label {
     width: calc(100% - 24px);
   }
   .nav {
-    min-height: 62px;
-    gap: 8px;
+    min-height: 60px;
+    gap: 6px;
   }
   .nav nav {
-    gap: 14px;
-    font-size: 14px;
+    gap: 10px;
+    font-size: 13px;
   }
   .nav nav a[href="#highlights"],
   .nav nav a:last-child {
     display: none;
   }
   .brand {
-    gap: 6px;
-    font-size: 15px;
+    gap: 5px;
+    font-size: 13.5px;
   }
   .brand img {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
+  }
+  .nav-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .lang-switch {
+    padding: 2px;
+    border-radius: 10px;
+  }
+  .lang-btn {
+    min-height: 30px;
+    padding: 0 6px;
+    font-size: 11px;
   }
   .nav .btn {
-    min-height: 40px;
-    padding: 7px 10px;
+    min-height: 36px;
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 13px;
   }
   .cart-label {
     display: none;

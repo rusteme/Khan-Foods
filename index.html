@@ -10,7 +10,10 @@
 <meta property="og:description" content="Ыстық дөнер, комбо сеттер және сусындар. Өзіңіз алып кетіңіз, автокафе немесе жеткізу арқылы тапсырыс беріңіз.">
 <meta property="og:image" content="assets/hero-hq.jpg">
 <title>Khan Foods Түркістан — Мәзір және тапсырыс</title>
-<link rel="icon" href="assets/logo.webp">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="styles.css">
 <script src="menu.js" defer></script>
 </head>
@@ -20,7 +23,13 @@
  <div class="wrap nav">
   <a class="brand" href="#" aria-label="Khan Foods басты бет"><img src="assets/logo.webp" alt="" width="44" height="44"><span>KHAN<br>FOODS</span></a>
   <nav aria-label="Басты мәзір"><a href="#menu">Мәзір</a><a href="#menu-drinks" data-filter="drinks">Сусындар</a><a href="#highlights">Неге біз?</a><a href="#visit">Байланыс</a></nav>
-  <button class="btn cart-open" aria-label="Себетті ашу"><span class="cart-icon" aria-hidden="true">🛒</span> <span class="cart-label">Себет</span> <span class="count" data-count>0</span></button>
+  <div class="nav-actions">
+   <div class="lang-switch" role="group" aria-label="Тілді таңдау / Выбор языка">
+    <button type="button" class="lang-btn" data-lang="kk" aria-pressed="true">ҚАЗ</button>
+    <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">РУС</button>
+   </div>
+   <button class="btn cart-open" aria-label="Себетті ашу"><span class="cart-icon" aria-hidden="true">🛒</span> <span class="cart-label">Себет</span> <span class="count" data-count>0</span></button>
+  </div>
  </div>
 </header>
 <main>
