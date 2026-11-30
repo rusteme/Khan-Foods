@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#aa4025">
+<meta name="description" content="Түркістандағы Khan Foods мәзірі. Дөнер, комбо, багет, фри және сусындар. Тапсырысыңызды WhatsApp арқылы жіберіңіз.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Khan Foods Түркістан — Мәзір және онлайн тапсырыс">
+<meta property="og:description" content="Ыстық дөнер, комбо сеттер және сусындар. Өзіңіз алып кетіңіз, автокафе немесе жеткізу арқылы тапсырыс беріңіз.">
+<meta property="og:image" content="assets/hero-hq.jpg">
+<title>Khan Foods Түркістан — Мәзір және тапсырыс</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="styles.css">
+<script src="menu.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#menu">Мәзірге өту</a>
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="#" aria-label="Khan Foods басты бет"><img src="assets/logo.webp" alt="" width="44" height="44"><span>KHAN<br>FOODS</span></a>
+  <nav aria-label="Басты мәзір"><a href="#menu">Мәзір</a><a href="#menu-drinks" data-filter="drinks">Сусындар</a><a href="#highlights">Неге біз?</a><a href="#visit">Байланыс</a></nav>
+  <button class="btn cart-open" aria-label="Себетті ашу"><span class="cart-icon" aria-hidden="true">🛒</span> <span class="cart-label">Себет</span> <span class="count" data-count>0</span></button>
+ </div>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero-copy">
+   <div class="hero-meta">
+    <p class="location"><span aria-hidden="true">◉</span> ТҮРКІСТАН</p>
+   </div>
+   <h1 id="hero-title">Ыстық дөнер.<br><em>Қытырлақ фри.</em></h1>
+   <p class="hero-desc">Ыстық дөнер, қытырлақ фри және фирменный тұздық. Таңдаңыз да, WhatsApp арқылы тапсырыс беріңіз.</p>
+   <div class="hero-actions"><a class="btn yellow" href="#menu">Мәзірді ашу</a><a class="btn outline" href="#menu" data-filter="combo">Комбо таңдау</a></div>
+  </div>
+  <div class="hero-media"><img src="assets/hero-hq.jpg" width="1264" height="848" fetchpriority="high" alt="Грильден шыққан дөнер, алтын түсті фри, сырлы тұздық және салқын кола"><span>Дөнер комбо</span></div>
+ </section>
+
+ <div class="wrap service" aria-label="Khan Foods туралы">
+  <a target="_blank" rel="noopener" href="https://2gis.kz/turkestan/firm/70000001060018573/tab/reviews"><b class="service-icon" aria-hidden="true">★</b><span><strong>4,7 / 5</strong><small>2GIS-тегі пікірлер</small></span></a>
+  <a href="#visit"><b class="service-icon" aria-hidden="true">◷</b><span><strong>12:00–02:00</strong><small>Күн сайын</small></span></a>
+  <a href="#visit"><b class="service-icon" aria-hidden="true">⌖</b><span><strong>Жеткізу және автокафе</strong><small>Тапсырыс тәсілін таңдаңыз</small></span></a>
+ </div>
+
+ <section class="wrap catalog" id="menu" aria-labelledby="menu-title">
+  <div id="menu-drinks" class="anchor"></div>
+  <div class="section-head"><h2 id="menu-title">Мәзір</h2><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Мәзірден іздеу" aria-label="Тағам немесе сусын іздеу"></label></div>
+  <div class="filters" id="filters" role="group" aria-label="Мәзір санаттары"></div>
+  <div class="tools">
+   <button id="fav-only" class="chip" aria-pressed="false">♡ Таңдаулылар</button>
+   <button id="group-only" class="chip" aria-pressed="false">Бөлісуге арналған сеттер</button>
+   <div class="tools-selects">
+    <label>Сұрыптау <select id="sort"><option value="menu">Мәзір ретімен</option><option value="low">Арзанынан бастап</option><option value="high">Қымбатынан бастап</option></select></label>
+    <label>Алу тәсілі <select id="early-mode"><option value="pickup">Өзім алып кетемін</option><option value="delivery">Жеткізу</option><option value="drive">Автокафе</option></select></label>
+   </div>
+  </div>
+  <noscript>Мәзірді ашу үшін JavaScript қосыңыз. Тапсырыс үшін <a href="https://wa.me/77716616333">WhatsApp-қа жазыңыз</a>.</noscript>
+  <div class="shop-layout">
+   <div class="menu-grid" id="products"></div>
+   <aside class="offer">
+    <img src="assets/hero-hq.jpg" width="1264" height="848" alt="Дөнер, фри және кола" loading="lazy">
+    <div>
+     <h3>Дөнер комбо</h3>
+     <p>Дөнер, фри, тұздық және кола.</p>
+     <strong>2 500 ₸ бастап</strong>
+     <button class="btn" type="button" data-filter="combo">Комболарды көру</button>
+    </div>
+   </aside>
+  </div>
+  <button class="btn more" id="more" hidden>Толық мәзірді көру</button>
+ </section>
+
+ <section class="wrap highlights" id="highlights" aria-labelledby="highlights-title">
+  <div class="highlights-head">
+   <div>
+    <p class="location"><span aria-hidden="true">◉</span> KHAN FOODS ЕРЕКШЕЛІГІ</p>
+    <h2 id="highlights-title">Неге дәл бізден тапсырыс береді?</h2>
+    <p class="highlights-sub">Түркістандағы дәмді, ыстық әрі сенімді стрит-фуд.</p>
+   </div>
+   <a class="btn yellow" href="#menu" data-filter="combo">Тиімді комболарды көру</a>
+  </div>
+  <div class="highlights-grid">
+   <article class="highlight-card">
+    <span class="highlight-num">01</span>
+    <h3>100% Халал және балғын ет</h3>
+    <p>Күн сайын жаңа маринадталған тауық еті мен балғын көкөністер ғана қолданылады.</p>
+   </article>
+   <article class="highlight-card">
+    <span class="highlight-num">02</span>
+    <h3>Ыстық грильден — бірден қолға</h3>
+    <p>Тапсырыс түскен сәтте пісіріледі: қытырлақ лаваш пен алтын түсті фри суып үлгермейді.</p>
+   </article>
+   <article class="highlight-card">
+    <span class="highlight-num">03</span>
+    <h3>Автокафе және жылдам жеткізу</h3>
+    <p>Көліктен түспей алып кетуге немесе қала бойынша ыңғайлы жеткізуге тапсырыс беріңіз.</p>
+   </article>
+   <article class="highlight-card">
+    <span class="highlight-num">04</span>
+    <h3>Түнгі 02:00-ге дейін ашық</h3>
+    <p>Күнделікті 12:00–02:00 аралығында түскі асқа да, түнгі тіскебасарға да дайынбыз.</p>
+   </article>
+  </div>
+ </section>
+
+ <section class="wrap visit" id="visit" aria-labelledby="visit-title">
+  <img src="assets/store-hq.jpg" alt="Түркістандағы Khan Foods автокафесінің сыртқы көрінісі" width="1200" height="896" loading="lazy">
+  <div class="visit-copy">
+   <p class="location">ТҮРКІСТАН</p>
+   <h2 id="visit-title">Khan Foods-қа келіңіз</h2>
+   <p>Күн сайын <strong>12:00–02:00</strong>.<br>Жеткізу аймағы мен құнын WhatsApp-та нақтылай аласыз.</p>
+   <div class="visit-actions">
+    <a class="btn yellow" href="https://2gis.kz/turkestan/firm/70000001060018573" target="_blank" rel="noopener">2GIS картасын ашу</a>
+    <a class="btn outline" href="https://wa.me/77716616333" target="_blank" rel="noopener">WhatsApp</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="wrap review-box" aria-labelledby="review-title">
+  <div><h2 id="review-title">Клиенттердің пікірлері</h2><p>2GIS бағасы <strong>4,7 / 5</strong></p></div>
+  <a class="btn" href="https://2gis.kz/turkestan/firm/70000001060018573/tab/reviews" target="_blank" rel="noopener">2GIS пікірлерін оқу</a>
+ </section>
+
+ <section class="wrap faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Жиі қойылатын сұрақтар</h2>
+  <div>
+   <details><summary>Тапсырысты қалай жіберемін?</summary><p>Тағамдарды себетке қосыңыз, алу тәсілін таңдаңыз және «WhatsApp-та ашу» түймесін басыңыз. Дайын хабарламаны WhatsApp-та жіберіңіз.</p></details>
+   <details><summary>Тапсырысты өзім алып кете аламын ба?</summary><p>Иә. Себеттен «Өзім алып кетемін» немесе «Автокафе» тәсілін таңдаңыз. Дайын болатын уақытын Khan Foods WhatsApp-та нақтылайды.</p></details>
+   <details><summary>Сусынның бағасы мен көлемін қалай таңдаймын?</summary><p>Сусын карточкасынан қажетті көлемді (0,5 л, 1 л, 1,5 л) бассаңыз, сурет пен бағасы бірден жаңарады.</p></details>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap footer">
+  <a class="brand" href="#" aria-label="Khan Foods басты бет"><img src="assets/logo.webp" alt="" width="42" height="42"><span>KHAN<br>FOODS</span></a>
+  <a href="tel:+77716616333">+7 771 661 63 33</a>
+  <a href="https://www.instagram.com/khanfoods_turkestan" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://2gis.kz/turkestan/firm/70000001060018573/tab/reviews" target="_blank" rel="noopener">2GIS пікірлері</a>
+ </div>
+</footer>
+
+<button class="btn mobile-cart cart-open" aria-label="Себетті ашу">
+ <span>Себетті ашу · <b data-mobile-total>0 ₸</b></span>
+ <span class="count" data-count>0</span>
+</button>
+<div class="toast" id="toast" aria-live="polite"></div>
+<div class="sr-only" id="notice" role="status"></div>
+
+<dialog id="basket" aria-labelledby="basket-title">
+ <div class="basket-head">
+  <h2 id="basket-title">Себет</h2>
+  <div class="basket-actions">
+   <button id="clear-cart" type="button" class="btn subtle clear-cart" hidden>Тазарту</button>
+   <button id="close" type="button" class="close" aria-label="Себетті жабу">×</button>
+  </div>
+ </div>
+ <div id="basket-items"></div>
+ <button id="repeat" class="btn subtle" hidden>Соңғы себетті қалпына келтіру</button>
+ <form id="order-form">
+  <div class="total"><strong id="total-label">Жалпы сомасы</strong><b id="total"></b></div>
+  <p id="unknown" class="price-note" hidden>Кейбір позицияның бағасы және жеткізу құны WhatsApp-та нақтыланады.</p>
+  <details class="extras"><summary>Тапсырысқа тұздық қосу</summary><div id="extras"></div></details>
+  <fieldset>
+   <legend>Тапсырысты алу тәсілі</legend>
+   <label><input type="radio" name="mode" value="pickup" checked> Өзім алып кетемін</label>
+   <label><input type="radio" name="mode" value="delivery"> Жеткізу</label>
+   <label><input type="radio" name="mode" value="drive"> Автокафе</label>
+  </fieldset>
+  <label>Есіміңіз <span>(міндетті емес)</span><input id="customer-name" maxlength="60" placeholder="Мысалы, Әли"></label>
+  <label>Қалаған уақыт <input type="time" id="wanted-time"><small>Міндетті емес. Уақытты кафе растайды (12:00–02:00).</small></label>
+  <label id="address-wrap" hidden>Жеткізу мекенжайы<input id="address" maxlength="180" placeholder="Көше, үй нөмірі"></label>
+  <label>Түсініктеме <span>(міндетті емес)</span><textarea id="comment" rows="2" maxlength="250" placeholder="Мысалы, ащы тұздық қоспаңыз"></textarea></label>
+  <button class="btn yellow send" type="submit">WhatsApp-та ашу</button>
+  <p class="price-note">Хабарламаны WhatsApp-та өзіңіз жібересіз. Тапсырыс пен дайын болатын уақытты кафе растайды.</p>
+ </form>
+</dialog>
+
+<dialog id="photo-view" aria-labelledby="photo-title">
+ <div class="basket-head">
+  <h2 id="photo-title"></h2>
+  <button class="close" id="photo-close" type="button" aria-label="Жабу">×</button>
+ </div>
+ <div class="photo-stage">
+  <img id="photo-large" alt="">
+ </div>
+</dialog>
+</body>
+</html>
