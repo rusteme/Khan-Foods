@@ -39,7 +39,7 @@ const drinks = [
   ['cola','Кола','coca cola coca-cola', drinkSizes, '', ['drink-cola-05.jpg','drink-cola-1.jpg','drink-cola-15.jpg']],
   ['fanta','Фанта','fanta', drinkSizes, '', ['drink-fanta-05.jpg','drink-fanta-1.jpg','drink-fanta-15.jpg']],
   ['pepsi','Пепси','pepsi', drinkSizes, '', ['drink-pepsi-05.jpg','drink-pepsi-1.jpg','drink-pepsi-15.jpg']],
-  ['mojito','Мохито','mojito', drinkSizes, '', ['drink-mojito-05.jpg','drink-mojito-1.jpg','drink-mojito-15.jpg']],
+  ['mojito','Мохито','mojito', drinkSizes, '', 'drink-mojito-05.jpg'],
   ['gorilla','Горилла','gorilla', [['0,450 л', 600]], 'Көлемі: 0,450 л', 'drink-gorilla-can.png'],
   ['dizzy','Дизи','dizzy', [['0,33 л', 550]], 'Көлемі: 0,33 л', 'drink-dizzy.jpg'],
   ['fuzetea','Фюс чай','fuze tea fuzetea шай', drinkSizes, '', ['drink-fuzetea.jpg','drink-fuzetea-1.jpg','drink-fuzetea-15.jpg']],
@@ -129,7 +129,17 @@ const ruProducts = {
 const i18n = {
   kk: {
     pageTitle: 'Khan Foods Түркістан — Мәзір және тапсырыс',
+    metaDesc: 'Түркістандағы Khan Foods мәзірі. Дөнер, комбо, багет, фри және сусындар. Тапсырысыңызды WhatsApp арқылы жіберіңіз.',
     skip: 'Мәзірге өту',
+    brandAria: 'Khan Foods басты бет',
+    navAria: 'Басты мәзір',
+    serviceAria: 'Khan Foods туралы',
+    filtersAria: 'Мәзір санаттары',
+    closeCartAria: 'Себетті жабу',
+    closePhotoAria: 'Жабу',
+    heroImgAlt: 'Грильден шыққан дөнер, алтын түсті фри, сырлы тұздық және салқын кола',
+    offerImgAlt: 'Дөнер, фри және кола',
+    storeImgAlt: 'Түркістандағы Khan Foods автокафесінің сыртқы көрінісі',
     nav: ['Мәзір', 'Сусындар', 'Неге біз?', 'Байланыс'],
     cartLabel: 'Себет',
     cartOpenAria: 'Себетті ашу',
@@ -166,11 +176,6 @@ const i18n = {
     highlightsTitle: 'Неге дәл бізден тапсырыс береді?',
     highlightsSub: 'Түркістандағы дәмді, ыстық әрі сенімді стрит-фуд.',
     highlightsBtn: 'Тиімді комболарды көру',
-    spotHalal: '100% ХАЛАЛ',
-    spotRating: '4.7 ★ · 2GIS',
-    spotCookVal: '~10–15 мин',
-    spotCookLbl: 'Грильден бірден қолға',
-    spotHoursLbl: 'Демалыссыз күн сайын',
     highlightsCards: [
       ['100% Халал және балғын ет', 'Күн сайын жаңа маринадталған тауық еті мен балғын көкөністер ғана қолданылады.', 'Күнделікті балғын'],
       ['Ыстық грильден — бірден қолға', 'Тапсырыс түскен сәтте пісіріледі: қытырлақ лаваш пен алтын түсті фри суып үлгермейді.', '~10–15 мин дайын'],
@@ -227,7 +232,17 @@ const i18n = {
   },
   ru: {
     pageTitle: 'Khan Foods Туркестан — Меню и онлайн-заказ',
+    metaDesc: 'Меню Khan Foods в Туркестане. Донер, комбо, багеты, фри и напитки. Оформляйте заказ через WhatsApp.',
     skip: 'Перейти к меню',
+    brandAria: 'Khan Foods главная страница',
+    navAria: 'Главное меню',
+    serviceAria: 'О Khan Foods',
+    filtersAria: 'Категории меню',
+    closeCartAria: 'Закрыть корзину',
+    closePhotoAria: 'Закрыть',
+    heroImgAlt: 'Донер с гриля, золотистый картофель фри, сырный соус и холодная кола',
+    offerImgAlt: 'Донер, фри и кола',
+    storeImgAlt: 'Внешний вид автокафе Khan Foods в Туркестане',
     nav: ['Меню', 'Напитки', 'Почему мы?', 'Контакты'],
     cartLabel: 'Корзина',
     cartOpenAria: 'Открыть корзину',
@@ -264,11 +279,6 @@ const i18n = {
     highlightsTitle: 'Почему заказывают именно у нас?',
     highlightsSub: 'Вкусный, горячий и проверенный стрит-фуд в Туркестане.',
     highlightsBtn: 'Смотреть выгодные комбо',
-    spotHalal: '100% ХАЛАЛ',
-    spotRating: '4.7 ★ · 2GIS',
-    spotCookVal: '~10–15 мин',
-    spotCookLbl: 'С гриля сразу вам',
-    spotHoursLbl: 'Ежедневно без выходных',
     highlightsCards: [
       ['100% Халал и свежее мясо', 'Каждый день используем только свежее маринованное куриное филе и свежие овощи.', 'Свежее каждый день'],
       ['С горячего гриля — сразу вам', 'Готовим сразу после заказа: хрустящий лаваш и золотистый фри подаются с пылу с жару.', 'Готово за ~10–15 мин'],
@@ -340,6 +350,12 @@ function getProductCopy(product) {
 }
 const storageKey = 'khan-foods-cart-v1';
 const money = value => new Intl.NumberFormat('kk-KZ').format(value) + ' ₸';
+const escapeHtml = value => String(value)
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;')
+  .replaceAll('"', '&quot;')
+  .replaceAll("'", '&#39;');
 const chosen = new Map();
 const $ = id => document.getElementById(id);
 const grid = $('products');
@@ -435,23 +451,26 @@ function renderMenu() {
     const selected = chosen.get(product.id) ?? 0;
     const [, price] = product.variants[selected];
     const copy = getProductCopy(product);
+    const safeName = escapeHtml(copy.name);
+    const safeDesc = copy.desc ? escapeHtml(copy.desc) : '';
     const size = copy.variants[selected];
+    const safeSize = size ? escapeHtml(size) : '';
     const activeImage = (product.variantImages && product.variantImages[selected]) || product.image;
     const key = `${product.id}:${selected}`;
     const inCart = cart.get(key) || 0;
     const image = activeImage
-      ? `<button type="button" class="zoom-photo${product.whiteBg ? ' is-white' : ''}${product.isCombo ? ' is-combo' : ''}" data-zoom="${product.id}" aria-label="${copy.name}"><img class="card-media" loading="lazy" alt="${copy.name}" src="assets/${activeImage}"></button>`
-      : `<div class="card-badge"><img src="assets/${categoryThumbs[product.category] || 'cat-all.jpg'}" alt="" width="28" height="28">${getCategoryLabel(product.category)}</div>`;
-    const choices = product.variants.length > 1 ? `<div class="variants" role="group" aria-label="${copy.name}">${copy.variants.map((label, index) =>
-      `<button type="button" class="variant" data-product="${product.id}" data-variant="${index}" aria-pressed="${index === selected}">${label}</button>`).join('')}</div>` : '';
+      ? `<button type="button" class="zoom-photo${product.whiteBg ? ' is-white' : ''}${product.isCombo ? ' is-combo' : ''}" data-zoom="${product.id}" aria-label="${safeName}"><img class="card-media" width="400" height="300" decoding="async" loading="lazy" alt="${safeName}" src="assets/${activeImage}"></button>`
+      : `<div class="card-badge"><img src="assets/${categoryThumbs[product.category] || 'cat-all.jpg'}" alt="" width="28" height="28">${escapeHtml(getCategoryLabel(product.category))}</div>`;
+    const choices = product.variants.length > 1 ? `<div class="variants" role="group" aria-label="${safeName}">${copy.variants.map((label, index) =>
+      `<button type="button" class="variant" data-product="${product.id}" data-variant="${index}" aria-pressed="${index === selected}">${escapeHtml(label)}</button>`).join('')}</div>` : '';
     const actionControl = inCart > 0
-      ? `<div class="inline-qty" role="group" aria-label="${copy.name}"><button type="button" data-card-delta="-1" data-product="${product.id}" aria-label="−">−</button><span>${inCart}</span><button type="button" data-card-delta="1" data-product="${product.id}" aria-label="+">+</button></div>`
-      : `<button type="button" class="add" data-add="${product.id}" aria-label="${copy.name}${size ? ' · ' + size : ''}">+</button>`;
-    return `<article class="card${product.image ? '' : ' text-card'}"><button type="button" class="heart" data-favorite="${product.id}" aria-label="${copy.name}" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? '♥' : '♡'}</button>${image}<div class="card-content">
-      <h3>${copy.name}</h3>${copy.desc ? `<p>${copy.desc}</p>` : ''}${choices}
-      <div class="card-end"><span class="price${price === null ? ' pending' : ''}">${price === null ? tr.pendingPrice : money(price)}</span>
+      ? `<div class="inline-qty" role="group" aria-label="${safeName}"><button type="button" data-card-delta="-1" data-product="${product.id}" aria-label="−">−</button><span>${inCart}</span><button type="button" data-card-delta="1" data-product="${product.id}" aria-label="+">+</button></div>`
+      : `<button type="button" class="add" data-add="${product.id}" aria-label="${safeName}${safeSize ? ' · ' + safeSize : ''}">+</button>`;
+    return `<article class="card${product.image ? '' : ' text-card'}"><button type="button" class="heart" data-favorite="${product.id}" aria-label="${safeName}" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? '♥' : '♡'}</button>${image}<div class="card-content">
+      <h3>${safeName}</h3>${safeDesc ? `<p>${safeDesc}</p>` : ''}${choices}
+      <div class="card-end"><span class="price${price === null ? ' pending' : ''}">${price === null ? escapeHtml(tr.pendingPrice) : money(price)}</span>
       ${actionControl}</div></div></article>`;
-  }).join('') : `<p class="empty" role="status">${tr.emptySearch}</p>`;
+  }).join('') : `<p class="empty" role="status">${escapeHtml(tr.emptySearch)}</p>`;
 }
 
 function renderCart(focus = null) {
@@ -466,11 +485,14 @@ function renderCart(focus = null) {
   });
   document.body.classList.toggle('has-cart', count > 0);
   $('clear-cart').hidden = count === 0;
-  $('basket-items').innerHTML = count ? rows.map(row => `<div class="basket-row">
-    <div><strong>${row.title}</strong><small>${row.price === null ? tr.pendingInline : money(row.qty * row.price)}</small></div>
-    <div class="qty"><button type="button" data-key="${row.key}" data-delta="-1" aria-label="${row.title} −">−</button>
-    <b>${row.qty}</b><button type="button" data-key="${row.key}" data-delta="1" aria-label="${row.title} +">+</button></div>
-  </div>`).join('') : `<p>${tr.emptyCart}</p>`;
+  $('basket-items').innerHTML = count ? rows.map(row => {
+    const safeTitle = escapeHtml(row.title);
+    return `<div class="basket-row">
+    <div><strong>${safeTitle}</strong><small>${row.price === null ? escapeHtml(tr.pendingInline) : money(row.qty * row.price)}</small></div>
+    <div class="qty"><button type="button" data-key="${row.key}" data-delta="-1" aria-label="${safeTitle} −">−</button>
+    <b>${row.qty}</b><button type="button" data-key="${row.key}" data-delta="1" aria-label="${safeTitle} +">+</button></div>
+  </div>`;
+  }).join('') : `<p>${escapeHtml(tr.emptyCart)}</p>`;
   orderForm.hidden = !count;
   $('repeat').hidden = count > 0 || lastDraft.length === 0;
   $('total-label').textContent = unknown ? tr.totalPartialLabel : tr.totalKnownLabel;
@@ -510,13 +532,13 @@ function setCategory(category) {
 
 function renderFilters() {
   filterBar.innerHTML = categories.map(([id]) =>
-    `<button class="chip" type="button" data-category="${id}" aria-pressed="${id === activeCategory}"><img class="cat-thumb" src="assets/${categoryThumbs[id]}" alt="" width="44" height="44">${getCategoryLabel(id)}</button>`).join('');
+    `<button class="chip" type="button" data-category="${id}" aria-pressed="${id === activeCategory}"><img class="cat-thumb" src="assets/${categoryThumbs[id]}" alt="" width="44" height="44">${escapeHtml(getCategoryLabel(id))}</button>`).join('');
 }
 
 function renderExtras() {
   $('extras').innerHTML = products.filter(p => p.category === 'sauces').map(p => {
     const copy = getProductCopy(p);
-    return `<button type="button" class="variant" data-extra="${p.id}">${copy.name} · ${money(p.variants[0][1])} +</button>`;
+    return `<button type="button" class="variant" data-extra="${p.id}">${escapeHtml(copy.name)} · ${money(p.variants[0][1])} +</button>`;
   }).join('');
 }
 
@@ -736,12 +758,19 @@ function applyLanguage(lang, persist = true) {
   const tr = t();
   document.documentElement.lang = currentLang;
   document.title = tr.pageTitle;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', tr.metaDesc);
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
   });
 
   const skip = document.querySelector('.skip');
   if (skip) skip.textContent = tr.skip;
+  document.querySelectorAll('.brand').forEach(el => el.setAttribute('aria-label', tr.brandAria));
+  document.querySelector('.nav nav')?.setAttribute('aria-label', tr.navAria);
+  document.querySelector('.service')?.setAttribute('aria-label', tr.serviceAria);
+  filterBar.setAttribute('aria-label', tr.filtersAria);
+  $('close').setAttribute('aria-label', tr.closeCartAria);
+  $('photo-close').setAttribute('aria-label', tr.closePhotoAria);
   document.querySelectorAll('.nav nav a').forEach((a, i) => { if (tr.nav[i]) a.textContent = tr.nav[i]; });
   document.querySelectorAll('.cart-open .cart-label').forEach(el => { el.textContent = tr.cartLabel; });
   document.querySelectorAll('.cart-open').forEach(el => el.setAttribute('aria-label', tr.cartOpenAria));
@@ -754,6 +783,8 @@ function applyLanguage(lang, persist = true) {
   const heroBtns = document.querySelectorAll('.hero-actions a');
   if (heroBtns[0]) heroBtns[0].textContent = tr.heroMenuBtn;
   if (heroBtns[1]) heroBtns[1].textContent = tr.heroComboBtn;
+  const heroImg = document.querySelector('.hero-media img');
+  if (heroImg) heroImg.alt = tr.heroImgAlt;
   const heroBadge = document.querySelector('.hero-media span');
   if (heroBadge) heroBadge.textContent = tr.heroBadge;
 
@@ -779,6 +810,8 @@ function applyLanguage(lang, persist = true) {
 
   const offer = document.querySelector('.offer');
   if (offer) {
+    const offerImg = offer.querySelector('img');
+    if (offerImg) offerImg.alt = tr.offerImgAlt;
     offer.querySelector('h3').textContent = tr.offerTitle;
     offer.querySelector('p').textContent = tr.offerDesc;
     offer.querySelector('strong').textContent = tr.offerPrice;
@@ -802,6 +835,8 @@ function applyLanguage(lang, persist = true) {
     }
   });
 
+  const storeImg = document.querySelector('#visit > img');
+  if (storeImg) storeImg.alt = tr.storeImgAlt;
   const visitCity = document.querySelector('#visit .location');
   if (visitCity) visitCity.textContent = tr.city;
   $('visit-title').textContent = tr.visitTitle;
@@ -823,8 +858,7 @@ function applyLanguage(lang, persist = true) {
   if (footerLast) footerLast.textContent = tr.footerReviews;
 
   const mobileBar = document.querySelector('.mobile-cart > span:first-child');
-  if (mobileBar) setLeadText(mobileBar, tr.mobileCartPrefix.trimEnd());
-  if (mobileBar && mobileBar.firstChild?.nodeType === 3) mobileBar.firstChild.nodeValue = tr.mobileCartPrefix;
+  if (mobileBar?.firstChild?.nodeType === 3) mobileBar.firstChild.nodeValue = tr.mobileCartPrefix;
   document.querySelector('.mobile-cart')?.setAttribute('aria-label', tr.cartOpenAria);
 
   $('basket-title').textContent = tr.basketTitle;

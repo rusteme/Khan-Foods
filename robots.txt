@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khan-foods.vercel.app/sitemap.xml

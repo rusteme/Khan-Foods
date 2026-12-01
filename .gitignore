@@ -1,0 +1,6 @@
+*.zip
+*.pptx
+*.pdf
+.vercel
+.DS_Store
+Thumbs.db
