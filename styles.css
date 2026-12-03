@@ -1749,3 +1749,6 @@ body.has-cart {
 
 .location .eyebrow-logo { width:24px; height:24px; object-fit:contain; border-radius:5px; flex:none; }
 .location .eyebrow-city-logo { width:68px; height:42px; object-fit:contain; border-radius:6px; flex:none; margin-inline-end:4px; }
+
+.feature-mark > img { width:100%; height:auto; display:block; object-fit:contain; }
+.service-icon > img { width:min(36px,100%); height:auto; display:block; object-fit:contain; }
