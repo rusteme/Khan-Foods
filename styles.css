@@ -1662,3 +1662,29 @@ fieldset label {
   .quick-order-card img { aspect-ratio: 1; }
   .quick-order-card .btn { grid-column: 2; justify-self: start; }
 }
+
+/* Keep the order within reach while browsing a populated menu. */
+body.has-cart {
+  padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+}
+.has-cart .mobile-cart {
+  position: fixed;
+  z-index: 21;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: max(16px, calc((100vw - 1230px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  color: #fff;
+  background: #182238;
+  box-shadow: 0 8px 24px rgba(24, 34, 56, .25);
+}
+.has-cart .mobile-cart:hover { background: #263856; }
+.has-cart .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 640px) {
+  .has-cart .mobile-cart { right: 12px; left: 12px; max-width: none; }
+}
