@@ -1742,7 +1742,7 @@ body.has-cart {
 .feature-mark svg { width: 57px; height: 46px; }
 .feature-mark strong { font-size: 11px; letter-spacing: .08em; }
 .feature-mark small { font-size: 10px; font-weight: 700; margin-top: 3px; }
-.feature-halal { color: #2b5336; background: #edf5ec; border: 1px solid #aac4ad; border-radius: 50%; }
+.feature-halal { background: #edf5ef; }
 .feature-halal > span { font-size: 30px; font-weight: 700; }
 .feature-doner { background: #fcf1e6; color: #704629; }
 .feature-hours { background: #edf5ef; }
