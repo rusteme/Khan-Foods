@@ -1726,3 +1726,23 @@ body.has-cart {
 @media (max-width: 640px) {
   .hero h1 { font-size: clamp(30px, 8.5vw, 46px); }
 }
+/* Brand illustrations for the four benefit cards. */
+.feature-mark {
+  color: #314665;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  width: 88px;
+  min-height: 88px;
+  margin-bottom: 10px;
+  background: #edf2f8;
+  border-radius: 15px;
+  line-height: 1.1;
+}
+.feature-mark svg { width: 57px; height: 46px; }
+.feature-mark strong { font-size: 11px; letter-spacing: .08em; }
+.feature-mark small { font-size: 10px; font-weight: 700; margin-top: 3px; }
+.feature-halal { color: #2b5336; background: #edf5ec; border: 1px solid #aac4ad; border-radius: 50%; }
+.feature-halal > span { font-size: 30px; font-weight: 700; }
+.feature-doner { background: #fcf1e6; color: #704629; }
+.feature-hours { background: #edf5ef; }
