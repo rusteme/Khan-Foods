@@ -1688,3 +1688,41 @@ body.has-cart {
 @media (max-width: 640px) {
   .has-cart .mobile-cart { right: 12px; left: 12px; max-width: none; }
 }
+/* White and indigo storefront. */
+:root {
+  --paper: #ffffff;
+  --sand: #f9fafc;
+  --surface-soft: #eef2f7;
+  --line: #d9dee5;
+  --accent-bg: #eaf0f7;
+}
+.header, footer {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.brand, .nav nav, .lang-btn, .lang-btn:hover { color: var(--ink); }
+.nav nav a:hover, .footer a:hover { color: var(--brand); }
+.lang-switch { background: var(--accent-bg); border-color: var(--line); }
+.lang-btn[aria-pressed="true"], .lang-btn[aria-pressed="true"]:hover { color: #fff; }
+.service, .visit, .quick-orders {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.service a:hover, .visit .outline:hover { background: var(--accent-bg); }
+.service a + a, .visit .outline, .visit .outline:hover { border-color: var(--line); }
+.service-icon { color: var(--brand); background: #dce5f0; }
+.service small, .visit p:not(.location) { color: var(--muted); }
+.visit .location, .visit .outline, .quick-heading a { color: var(--brand); }
+.quick-order-card { background: var(--surface); }
+.has-cart .mobile-cart { background: var(--brand); }
+.has-cart .mobile-cart:hover { background: var(--brand-dark); }
+.hero h1 {
+  font-size: clamp(32px, 4.1vw, 58px);
+  letter-spacing: .008em;
+  line-height: 1.02;
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: clamp(30px, 8.5vw, 46px); }
+}
