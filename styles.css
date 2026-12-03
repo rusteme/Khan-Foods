@@ -325,9 +325,9 @@ summary:focus-visible {
 
 .hero h1 {
   font-size: clamp(40px, 5.5vw, 82px);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  line-height: 1.08;
   margin: 16px 0 18px;
 }
 
