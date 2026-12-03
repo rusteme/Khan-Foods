@@ -52,7 +52,7 @@
   }
 }
 </script>
-<script src="menu.js" defer></script>
+<script src="menu.js?v=whatsapp-checkout" defer></script>
 </head>
 <body>
 <a class="skip" href="#menu">Мәзірге өту</a>
@@ -235,7 +235,8 @@
  </div>
  <div id="basket-items"></div>
  <button id="repeat" class="btn subtle" hidden>Соңғы себетті қалпына келтіру</button>
- <form id="order-form">
+ <form id="order-form" action="https://wa.me/77716616333" method="get" target="_blank" rel="noopener">
+  <input type="hidden" name="text" id="order-text">
   <div class="total"><strong id="total-label">Жалпы сомасы</strong><b id="total"></b></div><p id="delivery-estimate" class="price-note" hidden></p>
   <p id="unknown" class="price-note" hidden>Кейбір позицияның бағасы және жеткізу құны WhatsApp-та нақтыланады.</p>
   <details class="extras"><summary>Тапсырысқа тұздық қосу</summary><div id="extras"></div></details>

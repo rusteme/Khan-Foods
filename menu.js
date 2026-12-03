@@ -679,14 +679,19 @@ orderForm.addEventListener('change', () => {
 });
 
 orderForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!cart.size) return;
+  if (!cart.size) {
+    event.preventDefault();
+    return;
+  }
   const tr = t();
   const mode = orderForm.elements.mode.value;
   const address = $('address').value.trim();
   const customerName = $('customer-name').value.trim();
   $('address').setCustomValidity(mode === 'delivery' && !address ? tr.addressInvalid : '');
-  if (!orderForm.reportValidity()) return;
+  if (!orderForm.reportValidity()) {
+    event.preventDefault();
+    return;
+  }
   const lines = [tr.waIntro, ''];
   if (customerName) lines.push(tr.waName(customerName));
   lines.push(tr.waMode(tr.modes[mode]));
@@ -712,8 +717,9 @@ orderForm.addEventListener('submit', event => {
   lines.push('', hasUnknown ? tr.waAskUnknown : tr.waAskConfirm);
   lastDraft = [...cart];
   try { localStorage.setItem('khan-last-draft',JSON.stringify(Object.fromEntries(cart))); } catch {}
-  window.open('https://wa.me/77716616333?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  $('order-text').value = lines.join('\n');
 });
+orderForm.addEventListener('formdata', event => event.formData.delete('mode'));
 
 $('address').addEventListener('input', () => $('address').setCustomValidity(''));
 $('early-mode').addEventListener('change', () => {
