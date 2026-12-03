@@ -1752,3 +1752,21 @@ body.has-cart {
 
 .feature-mark > img { width:100%; height:auto; display:block; object-fit:contain; }
 .service-icon > img { width:min(36px,100%); height:auto; display:block; object-fit:contain; }
+
+/* Center the artwork independently of the feature number. */
+.highlight-card, .highlight-top { position: relative; }
+.highlight-top { justify-content: center; }
+.highlight-card .feature-mark { margin-inline: auto; }
+.highlight-card > .highlight-num, .highlight-top > .highlight-num {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 34px;
+}
+.highlight-card > .highlight-num { inset-inline-end: 18px; top: 54px; }
+.service a {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
