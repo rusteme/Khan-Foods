@@ -88,6 +88,11 @@
   <a href="#visit"><b class="service-icon" aria-hidden="true">⌖</b><span><strong>Жеткізу және автокафе</strong><small>Тапсырыс тәсілін таңдаңыз</small></span></a>
  </div>
 
+ <section class="wrap quick-orders" id="quick-orders" aria-labelledby="quick-orders-title" hidden>
+  <div class="quick-heading"><h2 id="quick-orders-title"></h2><a id="quick-menu-link" href="#menu" data-filter="combo"></a></div>
+  <div id="quick-order-grid" class="quick-order-grid"></div>
+ </section>
+
  <section class="wrap catalog" id="menu" aria-labelledby="menu-title">
   <div id="menu-drinks" class="anchor"></div>
   <div class="section-head"><h2 id="menu-title">Мәзір</h2><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Мәзірден іздеу" aria-label="Тағам немесе сусын іздеу"></label></div>
@@ -182,7 +187,7 @@
  </section>
 
  <section class="wrap visit" id="visit" aria-labelledby="visit-title">
-  <img src="assets/store-hq.jpg" alt="Түркістандағы Khan Foods автокафесінің сыртқы көрінісі" width="960" height="717" loading="lazy">
+  <img src="assets/store-hq.jpg" alt="Түркістандағы Khan Foods автокафесінің сыртқы көрінісі" width="1200" height="896" loading="lazy">
   <div class="visit-copy">
    <p class="location">ТҮРКІСТАН</p>
    <h2 id="visit-title">Khan Foods-қа келіңіз</h2>
@@ -231,7 +236,7 @@
  <div id="basket-items"></div>
  <button id="repeat" class="btn subtle" hidden>Соңғы себетті қалпына келтіру</button>
  <form id="order-form">
-  <div class="total"><strong id="total-label">Жалпы сомасы</strong><b id="total"></b></div>
+  <div class="total"><strong id="total-label">Жалпы сомасы</strong><b id="total"></b></div><p id="delivery-estimate" class="price-note" hidden></p>
   <p id="unknown" class="price-note" hidden>Кейбір позицияның бағасы және жеткізу құны WhatsApp-та нақтыланады.</p>
   <details class="extras"><summary>Тапсырысқа тұздық қосу</summary><div id="extras"></div></details>
   <fieldset>

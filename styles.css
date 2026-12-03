@@ -1,6 +1,6 @@
 :root {
-  --brand: #bf3807;
-  --brand-dark: #972b04;
+  --brand: #dc4912;
+  --brand-dark: #b6380a;
   --navy: #151c2e;
   --navy-dark: #0e1422;
   --ink: #141a29;
@@ -31,7 +31,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.55 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -226,7 +226,7 @@ summary:focus-visible {
   border: 1px solid transparent;
   background: var(--navy);
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 750;
   white-space: normal;
   text-align: center;
   line-height: 1.25;
@@ -324,24 +324,24 @@ summary:focus-visible {
 }
 
 .hero h1 {
-  font-size: clamp(40px, 5.2vw, 76px);
+  font-size: clamp(40px, 5.5vw, 82px);
   font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.03;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
   margin: 16px 0 18px;
 }
 
 .hero h1 em {
-  font-family: "PT Serif", Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--brand);
 }
 
 .hero-desc {
   max-width: 440px;
-  color: #364054;
+  color: #453d38;
   font-size: 17px;
 }
 
@@ -461,10 +461,10 @@ summary:focus-visible {
 .visit h2,
 .faq h2,
 .basket-head h2 {
-  font-size: clamp(32px, 4.5vw, 54px);
+  font-size: clamp(32px, 4.5vw, 56px);
   font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.06;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
 }
 
 .search {
@@ -691,7 +691,7 @@ summary:focus-visible {
   gap: 8px;
   padding: 14px 52px 0 15px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 750;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -781,7 +781,7 @@ summary:focus-visible {
 }
 
 .price {
-  font-weight: 800;
+  font-weight: 850;
   font-size: 16.5px;
   line-height: 1.2;
   white-space: nowrap;
@@ -952,9 +952,8 @@ summary:focus-visible {
 
 .highlights h2 {
   font-size: clamp(28px, 4vw, 42px);
-  font-weight: 900;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
   margin-top: 10px;
 }
 
@@ -1024,7 +1023,7 @@ summary:focus-visible {
 .highlight-card h3 {
   margin-top: 14px;
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 850;
   line-height: 1.24;
 }
 
@@ -1281,7 +1280,7 @@ fieldset label {
 
 #order-form > label {
   display: block;
-  font-weight: 700;
+  font-weight: 750;
   margin-bottom: 12px;
 }
 
@@ -1429,7 +1428,7 @@ fieldset label {
 
 @media (max-width: 640px) {
   html {
-    scroll-padding-top: 72px;
+    scroll-padding-top: 108px;
   }
   .wrap {
     width: calc(100% - 24px);
@@ -1439,8 +1438,21 @@ fieldset label {
     gap: 6px;
   }
   .nav nav {
-    gap: 10px;
+    order: 3;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 16px;
     font-size: 13px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .nav nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
   }
   .nav nav a[href="#highlights"],
   .nav nav a:last-child {
@@ -1619,22 +1631,7 @@ fieldset label {
     flex-wrap: wrap;
     font-size: 14px;
   }
-  body.has-cart footer {
-    padding-bottom: 74px;
-  }
-  .has-cart .mobile-cart {
-    display: flex;
-    position: fixed;
-    z-index: 9;
-    left: 12px;
-    right: 12px;
-    bottom: max(10px, env(safe-area-inset-bottom));
-    justify-content: space-between;
-    box-shadow: 0 6px 20px rgba(17, 25, 91, 0.28);
-  }
-  .has-cart .toast {
-    bottom: 72px;
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1646,4 +1643,22 @@ fieldset label {
   .toast {
     transition: none;
   }
+}
+
+.quick-orders { margin-block: clamp(22px, 4vw, 46px); padding: clamp(14px, 3vw, 30px); border-radius: 22px; background: #182238; color: #fff; }
+.quick-orders[hidden] { display: none; }
+.quick-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.quick-heading h2 { margin: 0; color: inherit; }
+.quick-heading a { color: #ffd4a8; text-underline-offset: .2em; }
+.quick-order-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.quick-order-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 12px; overflow: hidden; padding: 12px; background: #fff8ef; color: #182238; border-radius: 16px; }
+.quick-order-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.quick-order-copy h3 { margin: 0 0 4px; }
+.quick-order-copy p { margin: 0 0 8px; }
+.quick-order-card .btn { min-height: 44px; }
+@media (max-width: 720px) {
+  .quick-order-grid { grid-template-columns: 1fr; }
+  .quick-order-card { grid-template-columns: minmax(72px, 28%) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .quick-order-card img { aspect-ratio: 1; }
+  .quick-order-card .btn { grid-column: 2; justify-self: start; }
 }
