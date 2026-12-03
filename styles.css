@@ -1653,7 +1653,7 @@ fieldset label {
 .quick-heading a { color: #d5deeb; text-underline-offset: .2em; }
 .quick-order-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .quick-order-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 12px; overflow: hidden; padding: 12px; background: #faf6ef; color: #262b35; border-radius: 16px; }
-.quick-order-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.quick-order-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #faf7f1; border-radius: 10px; }
 .quick-order-copy h3 { margin: 0 0 4px; }
 .quick-order-copy p { margin: 0 0 8px; }
 .quick-order-card .btn { min-height: 44px; }
