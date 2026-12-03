@@ -824,8 +824,8 @@ function applyLanguage(lang, persist = true) {
     offer.querySelector('.btn').textContent = tr.offerBtn;
   }
 
-  const hlEyebrow = document.querySelector('#highlights .location');
-  if (hlEyebrow) hlEyebrow.innerHTML = `<span aria-hidden="true">◉</span> ${tr.highlightsEyebrow}`;
+  const hlEyebrow = document.querySelector('#highlights .eyebrow-label');
+  if (hlEyebrow) hlEyebrow.textContent = tr.highlightsEyebrow;
   $('highlights-title').textContent = tr.highlightsTitle;
   const hlSub = document.querySelector('.highlights-sub');
   if (hlSub) hlSub.textContent = tr.highlightsSub;
@@ -841,7 +841,7 @@ function applyLanguage(lang, persist = true) {
     }
   });
 
-  const visitCity = document.querySelector('#visit .location');
+  const visitCity = document.querySelector('#visit .eyebrow-label');
   if (visitCity) visitCity.textContent = tr.city;
   $('visit-title').textContent = tr.visitTitle;
   const visitBody = document.querySelector('#visit .visit-copy > p:not(.location)');

@@ -1746,3 +1746,6 @@ body.has-cart {
 .feature-halal > span { font-size: 30px; font-weight: 700; }
 .feature-doner { background: #fcf1e6; color: #704629; }
 .feature-hours { background: #edf5ef; }
+
+.location .eyebrow-logo { width:24px; height:24px; object-fit:contain; border-radius:5px; flex:none; }
+.location .eyebrow-city-logo { width:68px; height:42px; object-fit:contain; border-radius:6px; flex:none; margin-inline-end:4px; }
