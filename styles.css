@@ -1744,7 +1744,7 @@ body.has-cart {
 .feature-mark small { font-size: 10px; font-weight: 700; margin-top: 3px; }
 .feature-halal { background: #edf5ef; }
 .feature-halal > span { font-size: 30px; font-weight: 700; }
-.feature-doner { background: #fcf1e6; color: #704629; }
+.feature-doner { background: #edf5ef; }
 .feature-hours { background: #edf5ef; }
 
 .location .eyebrow-logo { width:24px; height:24px; object-fit:contain; border-radius:5px; flex:none; }
