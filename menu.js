@@ -69,16 +69,19 @@ const photoFiles = {
   pepper: 'item-pepper.jpg',
 };
 const products = catalog.map(([category,id,name,desc,image,prices,aliases = '']) => {
+  const update = globalThis.siteAdminOverrides?.[id];
   const variantImages = Array.isArray(image) ? image : null;
   const singleImage = variantImages ? variantImages[0] : (photoFiles[image] || (typeof image === 'string' && image.includes('.') ? image : null));
   return {
     category,id,name,desc,
+    available: update?.available !== false,
     image: singleImage,
     variantImages,
     whiteBg: category === 'drinks' || category === 'sauces',
     isCombo: category === 'combo',
     aliases,
-    variants: Array.isArray(prices) ? prices : [['',prices]],
+    variants: (Array.isArray(prices) ? prices : [['',prices]]).map(([label, price], i) =>
+      [label, Number.isInteger(update?.prices?.[i]) ? update.prices[i] : price]),
   };
 });
 const productsById = new Map(products.map(product => [product.id, product]));
@@ -365,7 +368,7 @@ function showToast(message) {
 function itemDetails(key) {
   const [id, index] = key.split(':');
   const product = productsById.get(id);
-  const variant = product?.variants[Number(index)];
+  const variant = product?.available ? product.variants[Number(index)] : null;
   if (!variant) return null;
   const copy = getProductCopy(product);
   const variantLabel = copy.variants[Number(index)] || variant[0];
@@ -403,6 +406,7 @@ function renderMenu() {
   const normalize = text => text.toLocaleLowerCase('kk').replaceAll('ё','е').replaceAll('ө','о');
   const tokens = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
   const matching = products.filter(product => {
+    if (!product.available) return false;
     if (favoritesOnly && !favorites.has(product.id)) return false;
     if (groupsOnly && !sharedSets.has(product.id)) return false;
     if (activeCategory !== 'all' && product.category !== activeCategory) return false;
@@ -460,7 +464,7 @@ function renderQuickOrders() {
   const russian = currentLang === 'ru';
   $('quick-orders-title').textContent = russian ? 'Быстрый заказ' : 'Жылдам тапсырыс';
   $('quick-menu-link').textContent = russian ? 'Все комбо →' : 'Барлық комбо →';
-  $('quick-order-grid').innerHTML = ['doner-combo', 'student', 'baguette-combo'].map(id => {
+  $('quick-order-grid').innerHTML = ['doner-combo', 'student', 'baguette-combo'].filter(id => productsById.get(id)?.available).map(id => {
     const product = products.find(item => item.id === id);
     const copy = getProductCopy(product);
     const { title, price } = itemDetails(id + ':0');
@@ -546,7 +550,7 @@ function renderFilters() {
 }
 
 function renderExtras() {
-  $('extras').innerHTML = products.filter(p => p.category === 'sauces').map(p => {
+  $('extras').innerHTML = products.filter(p => p.category === 'sauces' && p.available).map(p => {
     const copy = getProductCopy(p);
     return `<button type="button" class="variant" data-extra="${p.id}">${copy.name} · ${money(p.variants[0][1])} +</button>`;
   }).join('');
