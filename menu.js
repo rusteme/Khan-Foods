@@ -6,7 +6,7 @@ const categories = [
 ];
 const categoryThumbs = {
   all: 'cat-all.jpg',
-  doner: 'cat-doner.jpg',
+  doner: 'khan-blue.webp',
   combo: 'cat-combo.jpg',
   baguettes: 'cat-baguettes.jpg',
   fries: 'cat-snacks.jpg',
@@ -16,7 +16,7 @@ const categoryThumbs = {
 const categoryLabels = Object.fromEntries(categories);
 
 const catalog = [
-  ['doner','doner','Тауық дөнері','Грильдегі лаваш. Өлшемін таңдаңыз.','doner',[['Кіші',1190],['Орта',1590],['Ұлы',2090]]],
+  ['doner','doner','Тауық дөнері','Грильдегі тауық еті, маринадталған қияр және ақ тұздық.','doner',[['Кіші',1190],['Орта',1590],['Үлкен',2090]]],
   ['combo','doner-combo','Дөнер комбо','Дөнер, фри, тұздық және кола.','combo',[['Өлшем 1',2500],['Өлшем 1,5',3000]]],
   ['combo','student','Студент комбо','2 дөнер, фри, тұздық, халапеньо және 1 л кола.','student',3600],
   ['fries','fries','Фри','','fries',800],
@@ -40,8 +40,6 @@ const drinks = [
   ['fanta','Фанта','fanta', drinkSizes, '', ['drink-fanta-05.jpg','drink-fanta-1.jpg','drink-fanta-15.jpg']],
   ['pepsi','Пепси','pepsi', drinkSizes, '', ['drink-pepsi-05.jpg','drink-pepsi-1.jpg','drink-pepsi-15.jpg']],
   ['mojito','Мохито','mojito', drinkSizes, '', ['drink-mojito-05.jpg','drink-mojito-1.jpg','drink-mojito-15.jpg']],
-  ['gorilla','Горилла','gorilla', [['0,450 л', 600]], 'Көлемі: 0,450 л', 'drink-gorilla-can.png'],
-  ['dizzy','Дизи','dizzy', [['0,33 л', 550]], 'Көлемі: 0,33 л', 'drink-dizzy.jpg'],
   ['fuzetea','Фюс чай','fuze tea fuzetea шай', drinkSizes, '', ['drink-fuzetea.jpg','drink-fuzetea-1.jpg','drink-fuzetea-15.jpg']],
   ['maxitea','Макси чай','maxi tea maxitea шай', drinkSizes, '', ['drink-maxitea.jpg','drink-maxitea-1.jpg','drink-maxitea-15.jpg']],
 ];
@@ -50,7 +48,7 @@ for (const [id, name, aliases, sizes, desc, drinkImg] of drinks) {
 }
 
 const photoFiles = {
-  doner: 'item-doner-studio.jpg',
+  doner: 'khan-blue.webp',
   shaurma: 'item-shaurma-studio.jpg',
   baguette: 'item-baguette.jpg',
   'baguette-grill': 'item-baguette-grill.jpg',
@@ -102,7 +100,7 @@ const ruCategories = {
 };
 
 const ruProducts = {
-  doner: { name: 'Куриный донер', desc: 'Лаваш на гриле. Выберите размер.', variants: ['Мини', 'Стандарт', 'Большой'] },
+  doner: { name: 'Куриный донер', desc: 'Курица гриль, маринованные огурцы и белый соус.', variants: ['Мини', 'Стандарт', 'Большой'] },
   'doner-combo': { name: 'Донер комбо', desc: 'Донер, фри, соус и кола.', variants: ['Размер 1', 'Размер 1,5'] },
   student: { name: 'Студент комбо', desc: '2 донера, фри, соус, халапеньо и 1 л кола.' },
   fries: { name: 'Фри', desc: '' },
@@ -123,8 +121,6 @@ const ruProducts = {
   fanta: { name: 'Фанта', desc: '' },
   pepsi: { name: 'Пепси', desc: '' },
   mojito: { name: 'Мохито', desc: '' },
-  gorilla: { name: 'Горилла', desc: 'Объём: 0,450 л' },
-  dizzy: { name: 'Дизи', desc: 'Объём: 0,33 л' },
   fuzetea: { name: 'Фьюз чай', desc: '' },
   maxitea: { name: 'Макси чай', desc: '' },
 };
@@ -138,8 +134,8 @@ const i18n = {
     cartOpenAria: 'Себетті ашу',
     city: 'ТҮРКІСТАН',
     heroTitle: 'Ыстық дөнер.<br><em>Қытырлақ фри.</em>',
-    heroDesc: 'Ыстық дөнер, қытырлақ фри және фирмалық тұздық. Таңдаңыз да, WhatsApp арқылы тапсырыс беріңіз.',
-    heroMenuBtn: 'Мәзірді ашу',
+    heroDesc: 'Дөнердің өлшемі мен қоспаларын таңдаңыз. Тапсырысыңызды WhatsApp арқылы жіберіңіз.',
+    heroMenuBtn: 'Мәзірді көру',
     heroComboBtn: 'Комбо таңдау',
     heroBadge: 'Дөнер комбо',
     serviceReviews: '2GIS-тегі пікірлер',
@@ -237,7 +233,7 @@ const i18n = {
     cartOpenAria: 'Открыть корзину',
     city: 'ТУРКЕСТАН',
     heroTitle: 'Горячий донер.<br><em>Хрустящий фри.</em>',
-    heroDesc: 'Горячий донер, хрустящий картофель фри и фирменный соус. Выберите и закажите через WhatsApp.',
+    heroDesc: 'Выберите размер донера и добавки. Отправьте готовый заказ в WhatsApp.',
     heroMenuBtn: 'Открыть меню',
     heroComboBtn: 'Выбрать комбо',
     heroBadge: 'Донер комбо',
@@ -344,7 +340,7 @@ function getProductCopy(product) {
   };
 }
 const storageKey = 'khan-foods-cart-v1';
-const money = value => new Intl.NumberFormat('kk-KZ').format(value) + ' ₸';
+const money = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + ' ₸';
 const chosen = new Map();
 const $ = id => document.getElementById(id);
 const grid = $('products');
@@ -365,15 +361,99 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2000);
 }
 
-function itemDetails(key) {
-  const [id, index] = key.split(':');
-  const product = productsById.get(id);
-  const variant = product?.available ? product.variants[Number(index)] : null;
-  if (!variant) return null;
-  const copy = getProductCopy(product);
-  const variantLabel = copy.variants[Number(index)] || variant[0];
-  return {product, title: [copy.name, variantLabel].filter(Boolean).join(' · '), price: variant[1]};
+// Prices per portion in KZT.
+const toppings = [
+  ['cheddar','Чеддер','Чеддер',200],
+  ['mozzarella','Моцарелла','Моцарелла',200],
+  ['chicken','Тауық еті','Курица',350],
+  ['carrot','Корей сәбізі','Морковь по-корейски',150],
+  ['fries','Картоп фри','Картофель фри',200],
+  ['jalapeno','Халапеньо','Халапеньо',150],
+];
+const say = (kk,ru)=>currentLang==='ru'?ru:kk;
+const labelOf = option=>say(option[1],option[2]);
+const customizable = p=>['doner','shawarma','doner-combo'].includes(p?.id);
+function chooseButton(product){
+  return `<button type="button" class="choose" data-add="${product.id}">${say('Таңдау','Выбрать')} <b>＋</b></button>`;
 }
+function rowKey(id,index,selected){
+  const ids = toppings.filter(x=>selected.has(x[0])).map(x=>x[0]);
+  return `${id}:${index}` + (ids.length ? ':'+ids.join(',') : '');
+}
+function itemDetails(key){
+  const [id,index,extra=''] = key.split(':');
+  const product=productsById.get(id);
+  const variant=product?.available && product.variants[Number(index)];
+  const ids=new Set(extra.split(','));
+  if(!variant || (extra && !customizable(product)) || rowKey(id,Number(index),ids)!==key) return null;
+  const copy=getProductCopy(product);
+  const size=copy.variants[Number(index)]||variant[0];
+  const options=toppings.filter(x=>ids.has(x[0]));
+  const base=variant[1];
+  return {product,name:copy.name,size,options,base,title:[copy.name,size].filter(Boolean).join(' · '),
+    photo:product.variantImages?.[index]||product.image,price:base===null?null:base+options.reduce((s,x)=>s+x[3],0)};
+}
+const builder=$('builder');
+let selection;
+function openBuilder(id,editing=null){
+  const p=productsById.get(id);
+  if(!p?.available) return;
+  const [_,index,extras='']=(editing||id+':0').split(':');
+  selection={id,editing,index:Number(index),qty:cart.get(editing)||1,extras:new Set(extras.split(',').filter(Boolean))};
+  const info=getProductCopy(p);
+  builder.innerHTML=`<div class="config">
+    <button class="close" type="button" data-cancel aria-label="${say('Жабу','Закрыть')}">×</button>
+    <aside class="food-side ${id==='doner'?'sun':''}">
+     <img src="assets/${p.image}" alt="">
+     <div><h2 id="dish-title">${info.name}</h2><p>${info.desc}</p></div>
+    </aside>
+    <div class="pick">
+    ${p.variants.length>1?`<h3>${say('Өлшемі','Размер')}</h3>
+    <div class="options sizes">${p.variants.map((v,i)=>`<button data-size="${i}">${info.variants[i]}<small>${money(v[1])}</small></button>`).join('')}</div>`:''}
+    <h3>${say('Қоспалар','Добавки')}</h3>
+    <div class="options additions">${toppings.map((x,i)=>`<button data-option="${x[0]}"><i style="background-position:${i%2*100}% ${Math.floor(i/2)*50}%"></i>${labelOf(x)}<small>+${money(x[3])}</small></button>`).join('')}</div>
+    <div class="commit"><div class="qty"><button data-step="-1" aria-label="−">−</button><b id="servings"></b><button data-step="1" aria-label="+">+</button></div>
+    <button id="confirm-food" class="go"><span>${editing?say('Сақтау','Сохранить'):say('Себетке','В корзину')}</span><strong aria-live="polite"></strong></button></div>
+    <small id="limit" hidden>${say('Бір құрамнан ең көбі 99 дана.','Максимум 99 порций с одинаковым составом.')}</small>
+    </div></div>`;
+  refreshBuilder();
+  builder.showModal();
+  builder.scrollTop=0;
+}
+function refreshBuilder(){
+  const {id,index,qty,extras,editing}=selection;
+  const key=rowKey(id,index,extras);
+  builder.querySelectorAll('[data-size]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.size)===index));
+  builder.querySelectorAll('[data-option]').forEach(el=>el.setAttribute('aria-pressed',extras.has(el.dataset.option)));
+  $('servings').textContent=qty;
+  builder.querySelector('[data-step="-1"]').disabled=qty<=1;
+  builder.querySelector('[data-step="1"]').disabled=qty>=99;
+  $('confirm-food').querySelector('strong').textContent=money(itemDetails(key).price*qty);
+  const overflow=qty+(key===editing?0:cart.get(key)||0)>99;
+  $('confirm-food').disabled=overflow;
+  $('limit').hidden=!overflow;
+}
+builder.addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(event.target===builder||button?.hasAttribute('data-cancel')) return builder.close();
+  if(!button) return;
+  const {size,option,step}=button.dataset;
+  const s=selection;
+  if(size!==undefined) s.index=Number(size);
+  if(option) s.extras.has(option)?s.extras.delete(option):s.extras.add(option);
+  if(step) s.qty=Math.max(1,Math.min(99,s.qty+Number(step)));
+  if(button.id==='confirm-food'){
+    const key=rowKey(s.id,s.index,s.extras);
+    if(s.editing) cart.delete(s.editing);
+    changeCart(key,s.qty);
+    builder.close();
+    if(!basket.open) openBasket();
+    else $('review').focus({preventScroll:true});
+    return;
+  }
+  refreshBuilder();
+});
+
 
 function loadCart() {
   try {
@@ -446,11 +526,11 @@ function renderMenu() {
     const key = `${product.id}:${selected}`;
     const inCart = cart.get(key) || 0;
     const image = activeImage
-      ? `<button type="button" class="zoom-photo${product.whiteBg ? ' is-white' : ''}${product.isCombo ? ' is-combo' : ''}" data-zoom="${product.id}" aria-label="${copy.name} · ${currentLang === 'ru' ? 'увеличить фото' : 'фотоны үлкейту'}"><img class="card-media" loading="lazy" alt="${copy.name}" src="assets/${activeImage}"></button>`
+      ? `<button type="button" class="zoom-photo${product.whiteBg ? ' is-white' : ''}${product.isCombo ? ' is-combo' : ''}" data-zoom="${product.id}" aria-label="${copy.name} · ${customizable(product) ? say('Таңдау','Выбрать') : say('Фотоны үлкейту','Увеличить фото')}"><img class="card-media" loading="lazy" alt="${copy.name}" src="assets/${activeImage}"></button>`
       : `<div class="card-badge"><img src="assets/${categoryThumbs[product.category] || 'cat-all.jpg'}" alt="" width="28" height="28">${getCategoryLabel(product.category)}</div>`;
-    const choices = product.variants.length > 1 ? `<div class="variants" role="group" aria-label="${copy.name}">${copy.variants.map((label, index) =>
+    const choices = !customizable(product) && product.variants.length > 1 ? `<div class="variants" role="group" aria-label="${copy.name}">${copy.variants.map((label, index) =>
       `<button type="button" class="variant" data-product="${product.id}" data-variant="${index}" aria-pressed="${index === selected}">${label}</button>`).join('')}</div>` : '';
-    const actionControl = inCart > 0
+    const actionControl = customizable(product) ? chooseButton(product) : inCart > 0
       ? `<div class="inline-qty" role="group" aria-label="${copy.name}"><button type="button" data-card-delta="-1" data-product="${product.id}" aria-label="−">−</button><span>${inCart}</span><button type="button" data-card-delta="1" data-product="${product.id}" aria-label="+">+</button></div>`
       : `<button type="button" class="add" data-add="${product.id}" aria-label="${copy.name}${size ? ' · ' + size : ''}">+</button>`;
     return `<article class="card${product.image ? '' : ' text-card'}"><button type="button" class="heart" data-favorite="${product.id}" aria-label="${copy.name} · ${currentLang === 'ru' ? 'избранное' : 'таңдаулылар'}" aria-pressed="${favorites.has(product.id)}">${favorites.has(product.id) ? '♥' : '♡'}</button>${image}<div class="card-content">
@@ -468,7 +548,7 @@ function renderQuickOrders() {
     const product = products.find(item => item.id === id);
     const copy = getProductCopy(product);
     const { title, price } = itemDetails(id + ':0');
-    const add = russian ? 'В корзину' : 'Себетке қосу';
+    const add = customizable(product) ? say('Таңдау','Выбрать') : say('Себетке қосу','В корзину');
     return `<article class="quick-order-card">
       <img src="assets/${product.image}" alt="" loading="lazy" width="120" height="120">
       <div class="quick-order-copy"><h3>${title}</h3><p>${copy.desc}</p><strong>${money(price)}</strong></div>
@@ -481,6 +561,7 @@ function renderQuickOrders() {
 $('quick-order-grid').addEventListener('click', event => {
   const button = event.target.closest('[data-quick-add]');
   if (!button) return;
+  if (button.dataset.quickAdd === 'doner-combo') return openBuilder('doner-combo');
   const key = button.dataset.quickAdd + ':0';
   const count = changeCart(key, 1);
   const { title } = itemDetails(key);
@@ -500,12 +581,7 @@ function renderCart(focus = null) {
   });
   document.body.classList.toggle('has-cart', count > 0);
   $('clear-cart').hidden = count === 0;
-  $('basket-items').innerHTML = count ? rows.map(row => `<div class="basket-row">
-    <div><strong>${row.title}</strong><small>${row.price === null ? tr.pendingInline : money(row.qty * row.price)}</small></div>
-    <div class="qty"><button type="button" data-key="${row.key}" data-delta="-1" aria-label="${row.title} −">−</button>
-    <b>${row.qty}</b><button type="button" data-key="${row.key}" data-delta="1" aria-label="${row.title} +">+</button></div>
-  </div>`).join('') : `<p>${tr.emptyCart}</p>`;
-  orderForm.hidden = !count;
+  drawBasket(rows,count,known);
   $('repeat').hidden = count > 0 || lastDraft.length === 0;
   $('total-label').textContent = unknown ? tr.totalPartialLabel : tr.totalKnownLabel;
   $('total').textContent = unknown && !known ? tr.pendingTotal : money(known);
@@ -589,6 +665,7 @@ document.addEventListener('click', event => {
   }
   const zoom = event.target.closest('[data-zoom]');
   if (!zoom) return;
+  if (customizable(productsById.get(zoom.dataset.zoom))) return openBuilder(zoom.dataset.zoom);
   const product = productsById.get(zoom.dataset.zoom);
   if (!product) return;
   const selected = chosen.get(product.id) ?? 0;
@@ -638,6 +715,7 @@ grid.addEventListener('click', event => {
   const add = event.target.closest('[data-add]');
   if (!add) return;
   const id = add.dataset.add;
+  if (customizable(productsById.get(id))) return openBuilder(id);
   const key = id + ':' + (chosen.get(id) ?? 0);
   const count = changeCart(key, 1);
   const details = itemDetails(key);
@@ -645,7 +723,7 @@ grid.addEventListener('click', event => {
   showToast(t().toastAdded(details.title));
 });
 
-document.querySelectorAll('.cart-open').forEach(button => button.addEventListener('click', () => basket.showModal()));
+document.querySelectorAll('.cart-open').forEach(button => button.addEventListener('click', () => openBasket()));
 $('close').addEventListener('click', () => basket.close());
 
 $('clear-cart').addEventListener('click', () => {
@@ -669,6 +747,8 @@ $('basket-items').addEventListener('click', event => {
   const button = event.target.closest('[data-key]');
   if (!button) return;
   const {key, delta} = button.dataset;
+  if (button.hasAttribute('data-edit')) return openBuilder(key.split(':')[0],key);
+  if (button.hasAttribute('data-remove')) return changeCart(key,-99);
   const index = [...$('basket-items').querySelectorAll('button')].indexOf(button);
   changeCart(key, Number(delta), {key, delta, index});
 });
@@ -682,49 +762,105 @@ orderForm.addEventListener('change', () => {
   $('address').setCustomValidity('');
 });
 
-orderForm.addEventListener('submit', event => {
-  if (!cart.size) {
-    event.preventDefault();
-    return;
-  }
-  const tr = t();
-  const mode = orderForm.elements.mode.value;
-  const address = $('address').value.trim();
-  const customerName = $('customer-name').value.trim();
-  $('address').setCustomValidity(mode === 'delivery' && !address ? tr.addressInvalid : '');
-  if (!orderForm.reportValidity()) {
-    event.preventDefault();
-    return;
-  }
-  const lines = [tr.waIntro, ''];
-  if (customerName) lines.push(tr.waName(customerName));
-  lines.push(tr.waMode(tr.modes[mode]));
-  if (mode === 'delivery') lines.push(tr.waAddress(address));
-  const wantedTime = $('wanted-time').value;
-  if (wantedTime) lines.push(tr.waTime(wantedTime));
-  lines.push('', tr.waItemsHead);
-  let subtotal = 0;
-  let hasUnknown = false;
-  for (const [key, qty] of cart) {
-    const {title, price} = itemDetails(key);
-    const label = title.includes(' · ') ? title.replace(' · ', ' (') + ')' : title;
-    if (price === null) hasUnknown = true;
-    else subtotal += qty * price;
-    lines.push(`• ${label} × ${qty} — ${price === null ? tr.waUnknownPrice : money(qty * price)}`);
-  }
-  lines.push('');
-  if (subtotal) {
-    lines.push(hasUnknown ? tr.waTotalPartial(money(subtotal)) : tr.waTotal(money(subtotal)));
-  }
-  const comment = $('comment').value.trim();
-  if (comment) lines.push(tr.waComment(comment));
-  lines.push('', hasUnknown ? tr.waAskUnknown : tr.waAskConfirm);
-  lastDraft = [...cart];
-  try { localStorage.setItem('khan-last-draft',JSON.stringify(Object.fromEntries(cart))); } catch {}
-  $('order-text').value = lines.join('\n');
+let checking=false;
+const fire=`<svg width="50" height="53" viewBox="0 0 50 53" aria-hidden="true"><path fill="#598eff" d="M24 51C3 51 1 30 12 18Q13 25 16 24C15 15 21 6 31 2Q29 14 37 19L40 13C53 37 42 51 24 51Z"/><g stroke="#231811" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M20 29v3m11-3v3m-14 5q8 9 17 0"/></g></svg>`;
+const trash=`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>`;
+function drawBasket(rows,count,known){
+  if(!count) checking=false;
+  $('basket-items').innerHTML=rows.length?rows.map(row=>`<div class="line-item">
+    <img src="assets/${row.photo}" alt="">
+    <div class="row-copy"><strong>${row.name}</strong>
+    ${row.size?`<small>${row.size}</small>`:''}
+    ${row.options.length?`<small>+ ${row.options.map(labelOf).join(', ')}</small>`:''}
+    ${customizable(row.product)?`<button class="edit" data-key="${row.key}" data-edit>✎ ${say('Өзгерту','Изменить')}</button>`:''}</div>
+    <button data-key="${row.key}" data-remove aria-label="${say('Жою','Удалить')} · ${row.name}">${trash}</button>
+    <div class="row-controls"><div class="qty"><button data-key="${row.key}" data-delta="-1" aria-label="${row.name} −">−</button><b>${row.qty}</b><button data-key="${row.key}" data-delta="1" aria-label="${row.name} +">+</button></div>
+    <b>${money(row.qty*row.price)}</b></div></div>`).join(''):`<p class="empty">${t().emptyCart}</p>`;
+  $('summary-label').textContent=say(`Барлығы · ${count} дана`,`Итого · ${count} шт.`);
+  $('summary-price').textContent=money(known);
+  $('review').textContent=say('Тапсырысты тексеру  →','Проверить заказ  →');
+  $('keep').textContent=say('Тағы қосу','Добавить ещё');
+  $('back').textContent=say('← Себетке оралу','← В корзину');
+  $('basket-bottom').hidden=!count||checking;
+  $('basket-items').hidden=checking;
+  $('clear-cart').hidden=checking||!count;
+  $('back').hidden=orderForm.hidden=!checking;
+  $('basket-title').textContent=checking?say('Тапсырыс','Заказ'):t().basketTitle;
+  if(!checking) return;
+  const sum=rows.map(row=>{
+    const parts=[];
+    if(row.options.length) parts.push([row.size||row.name,row.base*row.qty]);
+    else if(row.size) parts.push([row.size,null]);
+    for(const x of row.options) parts.push(['+ '+labelOf(x),x[3]*row.qty]);
+    return {label:`${row.name} × ${row.qty}`,price:money(row.qty*row.price),parts};
+  });
+  $('receipt').innerHTML=`${fire}<h2>${say('Сіздің тапсырысыңыз','Ваш заказ')}</h2>
+   ${sum.map(r=>`<div class="receipt-item"><div><strong>${r.label}</strong><strong>${r.price}</strong></div>
+     ${r.parts.map(([name,value])=>`<div><span>${name}</span><span>${value===null?'':money(value)}</span></div>`).join('')}</div>`).join('')}
+   <div class="receipt-total"><b>${say('Барлығы','Итого')}</b><b>${money(known)}</b></div>`;
+  $('receipt').orderLines=sum.flatMap(r=>[`${r.label} — ${r.price}`,...r.parts.map(([n,v])=>`  ${n}${v===null?'':' — '+money(v)}`)]);
+}
+function openBasket(){
+  checking=false;
+  renderCart();
+  basket.showModal();
+  basket.scrollTop=0;
+}
+function setStep(review){
+  checking=review;
+  renderCart();
+  basket.scrollTop=0;
+  $(review?'back':'review').focus({preventScroll:true});
+}
+$('review').onclick=()=>setStep(true);
+$('back').onclick=()=>setStep(false);
+$('keep').onclick=()=>{basket.close();$('menu').scrollIntoView()};
+$('hero-cta').onclick=$('hero-build').onclick=()=>openBuilder('doner');
+function translateOrder(){
+  const doner=productsById.get('doner');
+  const label=say('Дөнерді жинау','Собрать донер');
+  $('hero-cta').querySelector('span').textContent=label;
+  $('hero-cta').hidden=!doner.available;
+  $('hero-build').disabled=!doner.available;
+  $('hero-build').setAttribute('aria-label',label);
+  const stamp=$('hero-build').querySelector('.price-stamp');
+  stamp.hidden=!doner.available;
+  stamp.querySelector('b').textContent=money(doner.variants[0][1]);
+  stamp.querySelector('small').textContent=say('Кіші','Мини');
+  $('close').ariaLabel=say('Жабу','Закрыть');
+  orderForm.querySelector('.send').textContent=say('WhatsApp-та ашу  ↗','Открыть в WhatsApp  ↗');
+  const phrases=['KHAN FOODS',say('Ыстық дөнер','Горячий донер'),say('Қытырлақ фри','Хрустящий фри'),say('Түркістан','Туркестан'),'12:00 – 02:00',say('Өз дөнеріңді жина','Собери свой донер')];
+  $('track').innerHTML=('<div>'+phrases.map(x=>`<span>${x}</span>`).join('').repeat(2)+'</div>').repeat(2);
+  motionLabel();
+}
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function motionLabel(){
+  $('track').style.animationPlayState=paused?'paused':'running';
+  $('motion').textContent=paused?'▶':'Ⅱ';
+  $('motion').ariaLabel=paused?say('Қозғалысты қосу','Запустить ленту'):say('Тоқтату','Остановить ленту');
+}
+$('motion').onclick=()=>{paused=!paused;motionLabel()};
+function orderMessage(){
+  const tr=t(),mode=orderForm.elements.mode.value;
+  const name=$('customer-name').value.trim(),time=$('wanted-time').value,comment=$('comment').value.trim();
+  return [say('Сәлеметсіз бе, Khan Foods! Тапсырыс бергім келеді.','Здравствуйте, Khan Foods! Хочу сделать заказ.'),
+   '',say('*Менің тапсырысым*','*Мой заказ*'),...$('receipt').orderLines,'',tr.waTotal($('total').textContent),'',
+   name && tr.waName(name),tr.waMode(tr.modes[mode]),mode==='delivery' && tr.waAddress($('address').value.trim()),
+   time && tr.waTime(time),comment && tr.waComment(comment),'',
+   mode==='delivery'?say('Жеткізу құнын, жалпы соманы және жеткізу уақытын нақтылап жібересіз бе? Рақмет!','Уточните, пожалуйста, стоимость доставки, итоговую сумму и время доставки. Спасибо!'):tr.waAskConfirm
+  ].filter(x=>x!==false&&x!==undefined).join('\n').replace(/\n{3,}/g,'\n\n');
+}
+orderForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!cart.size||!checking) return;
+  $('address').setCustomValidity(orderForm.elements.mode.value==='delivery'&&!$('address').value.trim()?t().addressInvalid:'');
+  if(!orderForm.reportValidity()) return;
+  lastDraft=[...cart];
+  try{localStorage.setItem('khan-last-draft',JSON.stringify(Object.fromEntries(cart)))}catch{}
+  const target=new URL(orderForm.action);
+  target.searchParams.set('text',orderMessage());
+  window.open(target.href,'_blank','noopener,noreferrer');
 });
-orderForm.addEventListener('formdata', event => event.formData.delete('mode'));
-
 $('address').addEventListener('input', () => $('address').setCustomValidity(''));
 $('early-mode').addEventListener('change', () => {
   orderForm.elements.mode.value = $('early-mode').value;
@@ -790,15 +926,14 @@ function applyLanguage(lang, persist = true) {
   document.querySelectorAll('.cart-open').forEach(el => el.setAttribute('aria-label', tr.cartOpenAria));
 
   const heroCity = document.querySelector('.hero-copy .location');
-  if (heroCity) heroCity.innerHTML = `<span aria-hidden="true">◉</span> ${tr.city}`;
+  if (heroCity) heroCity.innerHTML = `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> ${tr.city}`;
   $('hero-title').innerHTML = tr.heroTitle;
   const heroDesc = document.querySelector('.hero-desc');
   if (heroDesc) heroDesc.textContent = tr.heroDesc;
   const heroBtns = document.querySelectorAll('.hero-actions a');
   if (heroBtns[0]) heroBtns[0].textContent = tr.heroMenuBtn;
   if (heroBtns[1]) heroBtns[1].textContent = tr.heroComboBtn;
-  const heroBadge = document.querySelector('.hero-media span');
-  if (heroBadge) heroBadge.textContent = tr.heroBadge;
+
 
   const svc = document.querySelectorAll('.service a');
   if (svc[0]) svc[0].querySelector('small').textContent = tr.serviceReviews;
@@ -910,6 +1045,7 @@ function applyLanguage(lang, persist = true) {
   renderMenu();
   renderCart();
   renderQuickOrders();
+  translateOrder();
 }
 
 document.querySelector('.lang-switch')?.addEventListener('click', event => {
